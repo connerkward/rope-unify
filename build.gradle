@@ -1,0 +1,64 @@
+// rope-unify (mod id ropeunify): the add-on that makes Ropeway lines and Reconnectible Chains / Ziplines: Rezipped lines
+// feel like one rope system (one ride tool, one set of controls, shared zipline carts, one rope tag).
+// Ropeway, Rezipped and Chains are compile-only (libs/, see README.md): never committed, never bundled.
+
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.149'
+}
+
+version = mod_version
+group = 'io.github.connerkward.ropeunify'
+base { archivesName = 'ropeunify-neoforge-1.21.1' }
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+def ropeway = file('libs/ropeway-1.0.2.jar')
+def zipline = file('libs/zipline-1.5.3+1.21.1-neoforge.jar')
+def chains  = file('libs/connectiblechains-2.6.1+1.21.1-neoforge.jar')
+
+sourceSets { gametest { compileClasspath += sourceSets.main.compileClasspath + sourceSets.main.output; runtimeClasspath += sourceSets.main.runtimeClasspath + sourceSets.main.output } }
+
+neoForge {
+    version = project.neo_version
+    mods { ropeunify { sourceSet(sourceSets.main); sourceSet(sourceSets.gametest) } }
+    runs {
+        // ./gw runGameTestServer : server-side GameTests of the unified ride + cart logic (needs the three jars in libs/)
+        gameTestServer {
+            type = 'gameTestServer'
+            systemProperty 'neoforge.enabledGameTestNamespaces', 'tradewind_ropeway_carts'
+            gameDirectory = project.file('run')
+        }
+    }
+}
+
+repositories { mavenCentral() }
+
+dependencies {
+    compileOnly files(ropeway, zipline, chains)
+    // the dev runs load the real mods so the GameTests exercise the real lines
+    runtimeOnly files(ropeway, zipline, chains)
+    // Mixin annotations (MixinExtras ships with NeoForge)
+}
+
+tasks.named('compileJava') {
+    doFirst {
+        [ropeway, zipline, chains].each {
+            if (!it.exists()) throw new GradleException("Missing ${it}. See README.md (the three host mods are supplied by hand).")
+        }
+    }
+}
+
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('META-INF/neoforge.mods.toml') { expand version: project.version }
+}
+
+jar {
+    exclude 'data/tradewind_ropeway_carts/structure/**' // GameTest template, dev runs only
+    manifest { attributes(['Implementation-Title': project.name, 'Implementation-Version': project.version, 'Implementation-Vendor': 'connerkward']) }
+}
+
+// the gametest source set only exists for ./gw runGameTestServer; it is not part of the shipped jar

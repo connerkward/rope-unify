@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "minecraft:iron_pickaxe"
+    },
+    {
+      "tag": "c:ropes"
+    },
+    {
+      "tag": "c:ropes"
+    }
+  ],
+  "result": {
+    "id": "grapplemod:grappling_hook",
+    "count": 1
+  }
+}

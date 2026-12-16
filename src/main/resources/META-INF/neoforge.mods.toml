@@ -1,0 +1,52 @@
+modLoader = "javafml"
+loaderVersion = "[1,)"
+license = "MIT"
+issueTrackerURL = "https://github.com/connerkward/rope-unify/issues"
+
+[[mods]]
+modId = "tradewind_ropeway_carts"
+version = "${version}"
+displayName = "Ropeway: Carts and Improved Ziplines"
+authors = "connerward"
+credits = "Add-on for Ropeway (PozziTiv4ik), Ziplines: Rezipped (evanbones) and Reconnectible Chains. No code or assets of those mods are copied or shipped; vanilla minecart and chest models are reused."
+description = '''
+Makes Ropeway lines and Reconnectible Chains / Ziplines: Rezipped lines one system. Hold a pickaxe, hoe or wrench and right-click any line to ride it, with the same controls on both. Zipline carts and chest carts roll downhill on either kind of line. Ropeway's recipes take any item in the c:ropes tag.
+'''
+
+[[mixins]]
+config = "ropeunify.mixins.json"
+
+[[dependencies.tradewind_ropeway_carts]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.1.0,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.tradewind_ropeway_carts]]
+modId = "minecraft"
+type = "required"
+versionRange = "[1.21.1,1.22)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.tradewind_ropeway_carts]]
+modId = "ropeway"
+type = "required"
+versionRange = "[1.0.2,)"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies.tradewind_ropeway_carts]]
+modId = "zipline"
+type = "required"
+versionRange = "[1.5.3,)"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies.tradewind_ropeway_carts]]
+modId = "connectiblechains"
+type = "required"
+versionRange = "[2.6.1,)"
+ordering = "AFTER"
+side = "BOTH"

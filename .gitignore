@@ -1,0 +1,6 @@
+build/
+run/
+.gradle/
+# Ropeway, Ziplines Rezipped and Reconnectible Chains are not ours to commit: see README.md
+libs/
+*.log

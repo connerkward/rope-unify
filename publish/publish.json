@@ -1,0 +1,58 @@
+{
+  "mod_id": "tradewind_ropeway_carts",
+  "display_name": "Ropeway: Carts and Improved Ziplines",
+  "slug": "ropeway-carts-and-improved-ziplines",
+  "summary": "Makes Ropeway lines and Reconnectible Chains / Ziplines: Rezipped lines one system: ride either with the same controls, with zipline carts that roll on both.",
+  "license_id": "MIT",
+  "version_from": "gradle.properties",
+  "jar": "build/libs/ropeunify-neoforge-1.21.1-{version}.jar",
+  "client_side": "required",
+  "server_side": "required",
+  "modrinth_categories": [
+    "transportation",
+    "game-mechanics"
+  ],
+  "curseforge_categories": [],
+  "dependencies": [
+    {
+      "name": "Ropeway",
+      "type": "required",
+      "note": "Not on Modrinth under a known slug; install separately.",
+      "modrinth": null
+    },
+    {
+      "name": "Ziplines: Rezipped!",
+      "modrinth": "ziplines-rezipped",
+      "curseforge": "ziplines-rezipped",
+      "type": "required"
+    },
+    {
+      "name": "Reconnectible Chains",
+      "modrinth": "reconnectible-chains",
+      "curseforge": "reconnectible-chains",
+      "type": "required"
+    }
+  ],
+  "links": {
+    "source": "https://github.com/connerkward/rope-unify",
+    "issues": "https://github.com/connerkward/rope-unify/issues"
+  },
+  "listing": {
+    "modrinth": "publish/MODRINTH.md",
+    "curseforge": "publish/CURSEFORGE.md",
+    "changelog": "publish/CHANGELOG.md",
+    "icon": "publish/icon.png",
+    "banner": "publish/banner.png"
+  },
+  "gallery": [],
+  "export": {
+    "exclude": [
+      "build/**",
+      "run/**",
+      ".gradle/**",
+      "libs/**",
+      "publish/RELEASE.md"
+    ],
+    "jar_exclude": []
+  }
+}

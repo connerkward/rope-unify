@@ -1,0 +1,5 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [ { "item": "minecraft:chest_minecart" }, { "tag": "c:ropes" } ],
+  "result": { "id": "tradewind_ropeway_carts:zipline_cart_chest", "count": 1 }
+}

@@ -20,19 +20,23 @@ Field values for the project and version forms (the upload script reads `publish
 
 Two rope mods, one way to ride.
 
-**Ropeway: Carts and Improved Ziplines** joins Ropeway's lines and the chains and ziplines from Reconnectible Chains and Ziplines: Rezipped into one system, so you do not have to remember which kind of line you are looking at.
+**Ropeway: Carts and Improved Ziplines** joins the lines from Ropeway with the chains and ziplines from Reconnectible Chains and Ziplines: Rezipped. You stop wondering which kind of line you are looking at: grab it, ride it, let go. Hang a cart on it and send your cargo down the hill ahead of you.
 
-## Features
-- **One way to ride.** Hold a pickaxe, hoe or wrench and right-click any line to ride it. S brakes, sneak lets go, jump launches you forward.
-- **Zipline carts.** A cart and a chest cart (27 slots) you hang on any kind of line; they roll downhill, and you can sit in them.
-- **Ropes work as ropes.** Ropeway recipes accept any rope in the shared `c:ropes` tag.
-- **Tunable.** Speed cap and riding behaviour are in the config.
+<!-- gallery -->
+
+## How it plays
+- **One way to ride.** Hold a pickaxe, hoe or wrench and right-click any line. S brakes, sneak lets go and jump launches you forward.
+- **Zipline carts.** A cart and a 27-slot chest cart hang on any kind of line and roll downhill. You can sit in them.
+- **Any rope will do.** Ropeway recipes accept any rope from other mods.
+- **Ropeway's pulley still works,** and rides the same way.
+
+## Getting started
+Install it beside the mods below and string a line. Craft a cart from the recipe book and hang it on the line. Speed and riding behaviour are adjustable in the config.
+
+## Works with
+- **Ropeway:** its lines and pulley join the same system.
+- **Ziplines: Rezipped!:** its ziplines take the shared controls.
+- **Reconnectible Chains:** chains become rideable lines.
 
 ## Requirements
-- Minecraft 1.21.1, NeoForge
-- Ropeway, Ziplines: Rezipped! and Reconnectible Chains (install separately)
-- Install on both client and server.
-
-## Good to know
-- Rezipped's own ride-by-jumping is switched off so only one handler acts (can be turned back on in the config).
-- Ropeway's pulley still works and rides the same way.
+Minecraft 1.21.1 and NeoForge, plus Ropeway, [Ziplines: Rezipped!](https://modrinth.com/mod/ziplines-rezipped) and [Reconnectible Chains](https://modrinth.com/mod/reconnectible-chains), installed separately. Install on both the client and the server.

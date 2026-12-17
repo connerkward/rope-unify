@@ -2,7 +2,8 @@
   "mod_id": "tradewind_ropeway_carts",
   "display_name": "Ropeway: Carts and Improved Ziplines",
   "slug": "ropeway-carts-and-improved-ziplines",
-  "summary": "Makes Ropeway lines and Reconnectible Chains / Ziplines: Rezipped lines one system: ride either with the same controls, with zipline carts that roll on both.",
+  "summary": "Ride Ropeway lines and Ziplines: Rezipped chains the same way, with the same controls. Adds zipline carts and a chest cart that roll on either kind of line.",
+  "tagline": "Two rope mods, one way to ride, plus zipline carts",
   "license_id": "MIT",
   "version_from": "gradle.properties",
   "jar": "build/libs/ropeunify-neoforge-1.21.1-{version}.jar",
@@ -44,7 +45,23 @@
     "icon": "publish/icon.png",
     "banner": "publish/banner.png"
   },
-  "gallery": [],
+  "gallery": [
+    {
+      "file": "rope-unify-01-cart-on-ropeway-cable.png",
+      "title": "A cart on the cable",
+      "description": "A zipline cart rolling under a Ropeway steel cable, a rider aboard."
+    },
+    {
+      "file": "rope-unify-02-closeup-rider.png",
+      "title": "Riding the line",
+      "description": "One cart, one line: it settles at the low point of the sag."
+    },
+    {
+      "file": "rope-unify-03-wide-line-over-the-pond.png",
+      "title": "Line across the valley",
+      "description": "A Ropeway line strung between two towers above a pond."
+    }
+  ],
   "export": {
     "exclude": [
       "build/**",
@@ -54,5 +71,9 @@
       "publish/RELEASE.md"
     ],
     "jar_exclude": []
+  },
+  "curseforge": {
+    "project_id": 1878876,
+    "url": "https://www.curseforge.com/minecraft/mc-mods/ropeway-carts-and-improved-ziplines"
   }
 }

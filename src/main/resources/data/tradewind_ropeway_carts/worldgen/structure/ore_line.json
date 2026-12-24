@@ -1,0 +1,7 @@
+{
+  "type": "tradewind_ropeway_carts:ore_line",
+  "biomes": "#tradewind_ropeway_carts:has_structure/ore_line",
+  "step": "top_layer_modification",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none"
+}

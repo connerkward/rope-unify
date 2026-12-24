@@ -64,6 +64,22 @@ public final class ChainLines implements LineProvider {
         }
         public double closest(Vec3 p) { return Mth.clamp(cable.getProgress(p), 0, 1) * len; }
         public boolean valid() { return a.isAlive() && b.isAlive() && (a.getChainData(b) != null || b.getChainData(a) != null); }
-        public CompoundTag save() { CompoundTag t = new CompoundTag(); t.putUUID("a", a.getUUID()); t.putUUID("b", b.getUUID()); return t; }
+        public boolean unloaded() { return away(a) && !cut(b) || away(b) && !cut(a); }
+        private static boolean away(Entity e) { return e.getRemovalReason() != null && !e.getRemovalReason().shouldDestroy(); }
+        private static boolean cut(Entity e) { return e.getRemovalReason() != null && e.getRemovalReason().shouldDestroy(); }
+        public List<Hop> next(Level level, int end) {
+            boolean endIsB = cable.getPoint(1).distanceToSqr(b.position()) < cable.getPoint(1).distanceToSqr(a.position());
+            ChainKnotEntity knot = end > 0 == endIsB ? b : a;
+            List<Hop> out = new ArrayList<>();
+            for (Line l : INSTANCE.near(level, knot.position(), 1)) {
+                Cl o = (Cl) l;
+                if (o.identity().equals(identity()) || o.a != knot && o.b != knot) continue;
+                boolean start = o.point(0).distanceToSqr(knot.position()) < o.point(o.len).distanceToSqr(knot.position());
+                out.add(new Hop(o, start ? 0 : o.len, start ? 1 : -1));
+            }
+            return out;
+        }
+        public List<net.minecraft.core.BlockPos> supports() { return List.of(a.blockPosition(), b.blockPosition()); }
+        public CompoundTag save() { CompoundTag t = new CompoundTag(); t.putUUID("a", a.getUUID()); t.putUUID("b", b.getUUID()); t.putLong("at", a.blockPosition().asLong()); t.putLong("at2", b.blockPosition().asLong()); return t; }
     }
 }

@@ -1,0 +1,20 @@
+{
+  "jei.aeronauticswinds.info.stay_fitting": "Holds the lower end of a stay on the hull, a bowsprit or a rail. Run rope to it from a mast.",
+  "jei.aeronauticswinds.info.cleat": "Use rope on it and on a yard, a mast hoop or a stay with a sail: that line trims the sail. An empty hand hauls in, sneaking eases, a shaft in its base winds.",
+  "block.aeronauticswinds.stay_fitting.tooltip.condition1": "With rope",
+  "block.aeronauticswinds.cleat.tooltip.summary": "Where a sail's _sheet_ or _brace_ is made fast. Goes on a deck, a rail or a mast.",
+  "block.aeronauticswinds.cleat.tooltip.condition1": "Rope on it and on a sail's spar",
+  "message.aeronauticswinds.rigging.not_enough_rope": "That takes %s rope",
+  "message.aeronauticswinds.rigging.stay_hint": "A staysail Cut Sail hanks on here; rope changes how stout it is",
+  "message.aeronauticswinds.rigging.shroud_hint": "Rope makes ratlines, sneaking with rope changes how stout it is, shears cut it down",
+  "message.aeronauticswinds.rigging.cleat_empty": "Nothing is made fast here: use rope on it and on a sail's spar",
+  "message.aeronauticswinds.rigging.place_ready": "%s · %s blocks · %s rope · Click to make it fast · Sneak-click to cancel",
+  "message.aeronauticswinds.rigging.place_sheet": "Sheet · %s blocks · %s rope · Click to make it fast · Sneak-click to cancel",
+  "message.aeronauticswinds.sail.rule.staysail_needs_stay": "A staysail needs a stay: rig one with rope, then aim at it",
+  "aeronauticswinds.ponder.tarred_rope_lines.header": "Sheets and Braces",
+  "aeronauticswinds.ponder.tarred_rope_lines.text_1": "Rope from a Cleat to an arm of the yard is a brace",
+  "aeronauticswinds.ponder.tarred_rope_lines.text_5": "Every line can be climbed: walk into it and hold forward, sneak to hang on",
+  "aeronauticswinds.ponder.sail_placement.text_4": "Jib, Staysail and Flying Jib cuts go on a stay of rope",
+  "aeronauticswinds.ponder.stays_and_staysails.text_1": "Rope makes stays: from mast to mast, or from a mast to a Stay Fitting at the bow",
+  "aeronauticswinds.ponder.shrouds.text_3": "Use rope on a shroud for ratlines across the shrouds on that side"
+}

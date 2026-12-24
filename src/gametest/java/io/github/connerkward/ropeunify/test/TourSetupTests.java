@@ -22,7 +22,7 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /**
- * The playtest tour (tools/playtest-world/rope-config/unified/make_tour_stops.py) pre-places lines with /ropeunify line (neither mod lets
+ * The playtest tour (tools/playtest-world/rope-config/unified/make_tour_stops.py) pre-places lines with /tradewind_ropeway_carts line (neither mod lets
  * /summon create its line entities). These tests run the same commands at test-local coordinates.
  */
 @GameTestHolder("tradewind_ropeway_carts")
@@ -42,7 +42,7 @@ public class TourSetupTests {
         BlockPos a = h.absolutePos(new BlockPos(1, 12, 3)), b = h.absolutePos(new BlockPos(14, 8, 3));
         run(h, "setblock " + a.getX() + " " + a.getY() + " " + a.getZ() + " ropeway:anchor[face=floor,facing=east,powered=false]");
         run(h, "setblock " + b.getX() + " " + b.getY() + " " + b.getZ() + " ropeway:anchor[face=floor,facing=east,powered=false]");
-        run(h, "ropeunify line cable " + a.getX() + " " + a.getY() + " " + a.getZ() + " " + b.getX() + " " + b.getY() + " " + b.getZ());
+        run(h, "tradewind_ropeway_carts line cable " + a.getX() + " " + a.getY() + " " + a.getZ() + " " + b.getX() + " " + b.getY() + " " + b.getZ());
         var once = new java.util.concurrent.atomic.AtomicBoolean();
         h.runAfterDelay(3, () -> {
             if (!once.compareAndSet(false, true)) return;
@@ -61,9 +61,9 @@ public class TourSetupTests {
         BlockPos a = h.absolutePos(new BlockPos(1, 12, 5)), b = h.absolutePos(new BlockPos(14, 8, 5));
         run(h, "setblock " + a.getX() + " " + a.getY() + " " + a.getZ() + " minecraft:oak_fence");
         run(h, "setblock " + b.getX() + " " + b.getY() + " " + b.getZ() + " minecraft:oak_fence");
-        run(h, "ropeunify line chain " + a.getX() + " " + a.getY() + " " + a.getZ() + " " + b.getX() + " " + b.getY() + " " + b.getZ());
+        run(h, "tradewind_ropeway_carts line chain " + a.getX() + " " + a.getY() + " " + a.getZ() + " " + b.getX() + " " + b.getY() + " " + b.getZ());
         h.runAfterDelay(3, () -> {
-            List<Line> lines = ChainLines.INSTANCE.near(h.getLevel(), Vec3.atCenterOf(a), 30);
+            List<Line> lines = RopeUnifyTests.chainsAt(h.getLevel(), a);
             h.assertTrue(lines.size() == 1, "one summoned Chains link, got " + lines.size());
             Player p = RopeUnifyTests.playerLooking(h, lines.get(0), new ItemStack(Items.IRON_PICKAXE));
             RopeUnifyTests.rightClick(p);
@@ -79,7 +79,7 @@ public class TourSetupTests {
         BlockPos stop = h.absolutePos(new BlockPos(5, 10, 3));
         run(h, "setblock " + a.getX() + " " + a.getY() + " " + a.getZ() + " ropeway:anchor[face=floor,facing=east,powered=false]");
         run(h, "setblock " + b.getX() + " " + b.getY() + " " + b.getZ() + " ropeway:anchor[face=floor,facing=east,powered=false]");
-        run(h, "ropeunify line cable " + a.getX() + " " + a.getY() + " " + a.getZ() + " " + b.getX() + " " + b.getY() + " " + b.getZ());
+        run(h, "tradewind_ropeway_carts line cable " + a.getX() + " " + a.getY() + " " + a.getZ() + " " + b.getX() + " " + b.getY() + " " + b.getZ());
         // three blocks wide: the GameTest area sits ~1e7 blocks out where Ropeway's float line positions are quantised to whole blocks, so the stop is a 3x3 wall
         for (int dz = -1; dz <= 1; dz++) for (int dy = -1; dy <= 1; dy++) h.getLevel().setBlock(stop.offset(0, dy, dz), Blocks.STONE_BRICKS.defaultBlockState(), 3);
         final LineCart[] cart = new LineCart[1];

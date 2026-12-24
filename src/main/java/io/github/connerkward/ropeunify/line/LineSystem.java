@@ -12,7 +12,9 @@ import net.minecraft.world.phys.Vec3;
 /** All line providers behind one door: find the line a player points at, find a line near a point, reload a saved line. */
 public final class LineSystem {
     public static final double PICK_RADIUS = 0.5;
-    private static final List<LineProvider> PROVIDERS = new ArrayList<>(List.of(RopewayLines.INSTANCE, ChainLines.INSTANCE));
+    private static final List<LineProvider> PROVIDERS = new ArrayList<>(List.of(RopewayLines.INSTANCE, ChainLines.INSTANCE, HangingLines.INSTANCE));
+    static { if (net.neoforged.fml.ModList.get().isLoaded("simulated")) PROVIDERS.add(StrandLines.INSTANCE); }   // Create Aeronautics
+
 
     private LineSystem() {}
 

@@ -50,3 +50,25 @@ type = "required"
 versionRange = "[2.6.1,)"
 ordering = "AFTER"
 side = "BOTH"
+
+# texts of ours over theirs, and mixins
+[[dependencies.tradewind_ropeway_carts]]
+modId = "simulated"
+type = "optional"
+versionRange = "[0,)"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies.tradewind_ropeway_carts]]
+modId = "aeronauticswinds"
+type = "optional"
+versionRange = "[0,)"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies.tradewind_ropeway_carts]]
+modId = "grapplemod"
+type = "optional"
+versionRange = "[1.1,)"
+ordering = "AFTER"
+side = "BOTH"

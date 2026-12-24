@@ -19,7 +19,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 
 /**
- * THE one ride interaction. Hold a pickaxe, hoe or wrench (item tag zipline:attachment) and right-click any line you look at, Ropeway
+ * THE one rope interaction. With an empty hand on any rope you hang from it and climb or swing ({@link io.github.connerkward.ropeunify.entity.RopeHang}). Hold a pickaxe, hoe or wrench (item tag zipline:attachment) and right-click any line you look at, Ropeway
  * rope/cable or Reconnectible Chains/Rezipped, and you ride it. Ropeway lines are ridden by Ropeway's own rider entity (winch, line
  * hopping, sounds kept); Chains lines by {@link LineCart} in pulley form on Ropeway's physics. Controls on both: S brakes, sneak lets go,
  * jump lets go with a forward launch. Highest priority and cancelling, so exactly one thing handles the click.
@@ -49,9 +49,14 @@ public final class RideInteraction {
 
     /** @return true if the click was on a line with a ride tool (handled, whether or not the mount worked). */
     public static boolean handle(Player p, ItemStack tool) {
-        if (!isRideTool(tool) || p.isSpectator() || p.isPassenger()) return false;
+        boolean hands = p.getMainHandItem().isEmpty() && tool.isEmpty() && !p.isShiftKeyDown() && !p.getAbilities().flying;
+        if (!hands && !isRideTool(tool) || p.isSpectator() || p.isPassenger()) return false;
         LineSystem.Hit hit = LineSystem.pick(p, p.blockInteractionRange());
         if (hit == null) return false;
+        if (hands) {
+            if (p.level() instanceof ServerLevel) io.github.connerkward.ropeunify.entity.RopeHang.grab(p, hit.line(), hit.s());
+            return true;
+        }
         if (p.level() instanceof ServerLevel) mount(p, hit.line(), hit.point(), hit.s(), isTrolley(tool));
         return true;
     }
@@ -75,5 +80,20 @@ public final class RideInteraction {
         if (!who.startRiding(c, true)) { c.discard(); return false; }
         sl.playSound(null, c.getX(), c.getY(), c.getZ(), net.minecraft.sounds.SoundEvents.CHAIN_PLACE, net.minecraft.sounds.SoundSource.PLAYERS, 1f, 1.4f);
         return true;
+    }
+
+    /** An empty hand used on nothing is known to the client alone, so it says so. */
+    public record Grab() implements net.minecraft.network.protocol.common.custom.CustomPacketPayload {
+        public static final Type<Grab> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(RopeUnify.ID, "grab"));
+        @Override public Type<Grab> type() { return TYPE; }
+    }
+
+    public static void payloads(net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent e) {
+        e.registrar("1").playToServer(Grab.TYPE, net.minecraft.network.codec.StreamCodec.unit(new Grab()), (g, c) -> handle(c.player(), ItemStack.EMPTY));
+    }
+
+    @SubscribeEvent
+    public static void onEmpty(PlayerInteractEvent.RightClickEmpty e) {
+        if (e.getHand() == InteractionHand.MAIN_HAND && handle(e.getEntity(), ItemStack.EMPTY)) net.neoforged.neoforge.network.PacketDistributor.sendToServer(new Grab());
     }
 }

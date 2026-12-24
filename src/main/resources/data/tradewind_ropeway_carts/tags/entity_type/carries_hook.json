@@ -1,0 +1,10 @@
+{
+  "values": [
+    "minecraft:arrow",
+    "minecraft:spectral_arrow",
+    { "id": "musketmod:bullet", "required": false },
+    { "id": "medieval_boomsticks:round_ball", "required": false },
+    { "id": "medieval_boomsticks:heavy_bolt", "required": false },
+    { "id": "irons_artifice:bullet", "required": false }
+  ]
+}

@@ -3,6 +3,9 @@
   "minVersion": "0.8",
   "package": "io.github.connerkward.ropeunify.mixin",
   "compatibilityLevel": "JAVA_21",
-  "mixins": ["CablesMixin", "LivingEntityAccessor", "RecipeManagerMixin", "RideMixin"],
-  "injectors": { "defaultRequire": 1 }
+  "mixins": ["CablesMixin", "CleatBlockEntityMixin", "GrapplinghookEntityMixin", "HangingMixin", "LivingEntityAccessor", "RecipeManagerMixin", "RideMixin", "RiggingActionsMixin", "RopeItemMixin", "StandingRiggingMixin", "StrandHolderMixin"],
+  "client": ["client.HookJumpMixin", "client.HumanoidModelMixin", "client.RigClientMixin", "client.RigHintMixin", "client.ShipRopeClientMixin", "client.StrandRideMixin"],
+  "injectors": {
+    "defaultRequire": 1
+  }
 }

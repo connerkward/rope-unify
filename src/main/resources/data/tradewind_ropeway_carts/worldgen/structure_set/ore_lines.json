@@ -1,0 +1,18 @@
+{
+  "structures": [
+    {
+      "structure": "tradewind_ropeway_carts:ore_line",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 9,
+    "separation": 4,
+    "salt": 1730291177,
+    "exclusion_zone": {
+      "other_set": "minecraft:villages",
+      "chunk_count": 9
+    }
+  }
+}

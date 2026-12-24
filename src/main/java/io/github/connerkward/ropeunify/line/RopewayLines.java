@@ -43,6 +43,27 @@ public final class RopewayLines implements LineProvider {
         public Vec3 tangent(double s) { double[] a = new double[3]; span().pathTangent(s, a); return new Vec3(a[0], a[1], a[2]).normalize(); }
         public double closest(Vec3 p) { return span().closestPath(p.x, p.y, p.z); }
         public boolean valid() { return rl.isAlive(); }
-        public CompoundTag save() { CompoundTag t = new CompoundTag(); t.putUUID("id", rl.getUUID()); return t; }
+        public boolean unloaded() { return rl.getRemovalReason() != null && !rl.getRemovalReason().shouldDestroy(); }
+        public List<net.minecraft.core.BlockPos> supports() { return List.of(rl.blockPosition(), rl.anchorA(), rl.anchorB()); }
+        public List<Hop> next(Level level, int end) {
+            var anchor = end > 0 ? rl.anchorB() : rl.anchorA();
+            List<Hop> out = new ArrayList<>();
+            for (RopeLine o : Lines.at(level, anchor)) if (o != rl && o.span().rideable()) {
+                boolean fromA = o.anchorA().equals(anchor);
+                out.add(new Hop(new Rl(o), fromA ? 0 : o.span().pathLength(), fromA ? 1 : -1));
+            }
+            return out;
+        }
+        /** Ropeway's own rule (ZipRider): one powered anchor pulls towards itself, two cancel out. */
+        public int winch(Level level) {
+            boolean a = powered(level, rl.anchorA()), b = powered(level, rl.anchorB());
+            return a == b ? 0 : b ? 1 : -1;
+        }
+        private static boolean powered(Level level, net.minecraft.core.BlockPos pos) {
+            if (!level.isLoaded(pos)) return false;
+            var state = level.getBlockState(pos);
+            return state.getBlock() instanceof io.github.pozzitiv4ik.ropeway.v1_21_1.block.AnchorBlock && state.getValue(io.github.pozzitiv4ik.ropeway.v1_21_1.block.AnchorBlock.POWERED);
+        }
+        public CompoundTag save() { CompoundTag t = new CompoundTag(); t.putUUID("id", rl.getUUID()); t.putLong("at", net.minecraft.core.BlockPos.containing(point(length() / 2)).asLong()); return t; }
     }
 }

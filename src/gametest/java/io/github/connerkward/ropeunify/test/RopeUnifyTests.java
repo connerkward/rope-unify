@@ -68,9 +68,15 @@ public class RopeUnifyTests {
         ChainKnotEntity ka = ChainKnotEntity.getOrCreate(lv, a, Items.CHAIN, Direction.UP);
         ChainKnotEntity kb = ChainKnotEntity.getOrCreate(lv, b, Items.CHAIN, Direction.UP);
         ka.attachChain(new Chainable.ChainData(kb, Items.CHAIN), kb, true);
-        List<Line> near = ChainLines.INSTANCE.near(lv, Vec3.atCenterOf(a), 40);
+        List<Line> near = chainsAt(lv, a);
         if (near.isEmpty()) throw new IllegalStateException("chain link not found");
         return near.get(0);
+    }
+
+    /** Chains that end at this post: the tests stand close enough together for one to see its neighbour's. */
+    static List<Line> chainsAt(ServerLevel lv, BlockPos post) {
+        Vec3 at = Vec3.atCenterOf(post);
+        return ChainLines.INSTANCE.near(lv, at, 40).stream().filter(l -> Math.min(l.point(0).distanceTo(at), l.point(l.length()).distanceTo(at)) < 2).toList();
     }
 
     static Player playerLooking(GameTestHelper h, Line l, ItemStack tool) {
@@ -281,6 +287,34 @@ public class RopeUnifyTests {
         h.assertTrue(ladderTag, "rope ladder takes the c:ropes tag");
         h.assertTrue(trolley, "a recipe still makes the trolley");
         h.assertTrue(cartRecipes == 2, "both cart recipes (minecart + rope) load, found " + cartRecipes);
+        h.succeed();
+    }
+
+    /** The recipes as the mods ship them: one rope and one chain go in, nothing else about them changes. */
+    @GameTest(template = T)
+    public static void oneRopeAndOneChainInEveryRecipe(GameTestHelper h) {
+        String[][] all = {   // id, as shipped, as it should be ("" = no longer there)
+            {"ropeway:rope", "{'pattern':['S','S','S'],'key':{'S':{'item':'minecraft:string'}},'result':{'count':3,'id':'ropeway:rope'}}", null},
+            {"ropeway:rope_ladder", "{'key':{'R':{'item':'ropeway:rope'},'S':{'item':'minecraft:stick'}},'result':{'id':'ropeway:rope_ladder'}}", "{'key':{'R':{'tag':'c:ropes'},'S':{'item':'minecraft:stick'}},'result':{'id':'ropeway:rope_ladder'}}"},
+            {"simulated:rope_coupling", "{'key':{'N':{'tag':'c:nuggets/iron'},'S':{'tag':'c:strings'}},'result':{'id':'simulated:rope_coupling'}}", ""},
+            {"aeronauticswinds:mixing/tarred_rope", "{'ingredients':[{'item':'minecraft:string'},{'tag':'minecraft:coals'}],'results':[{'id':'aeronauticswinds:tarred_rope','count':3}]}", ""},
+            {"rope:rope_bolt", "{'ingredients':[{'item':'minecraft:arrow'},{'item':'rope:rope'}],'result':{'id':'rope:rope_bolt'}}", null},
+            {"simulated:plunger_launcher", "{'key':{'R':{'item':'simulated:rope_coupling'}},'result':{'id':'simulated:plunger_launcher'}}", "{'key':{'R':{'tag':'c:ropes'}},'result':{'id':'simulated:plunger_launcher'}}"},
+            {"pirates_n_ships:rope_coil", "{'key':{'R':{'item':'pirates_n_ships:rope'}},'result':{'id':'pirates_n_ships:rope_coil'}}", "{'key':{'R':{'tag':'c:ropes'}},'result':{'id':'pirates_n_ships:rope_coil'}}"},
+            {"aeronauticswinds:canvas_sail", "{'ingredients':[{'item':'minecraft:string'},{'tag':'minecraft:wool'}],'result':{'id':'aeronauticswinds:canvas_sail'}}", null},
+            {"minecraft:bow", "{'key':{'#':{'item':'minecraft:stick'},'X':{'item':'minecraft:string'}},'result':{'id':'minecraft:bow'}}", null},
+            {"minecraft:stonecut", "{'ingredient':{'item':'minecraft:string'},'result':'minecraft:europe'}", null},
+            {"magistuarmory:iron_chainmorgenstern", "{'key':{'c':{'tag':'magistuarmory:chains/steel'}},'result':{'id':'magistuarmory:iron_chainmorgenstern'}}", "{'key':{'c':{'item':'minecraft:chain'}},'result':{'id':'magistuarmory:iron_chainmorgenstern'}}"},
+            {"magistuarmory:steel_chain", "{'key':{'r':{'tag':'magistuarmory:rings/steel'}},'result':{'id':'magistuarmory:steel_chain'}}", ""},
+        };
+        java.util.Map<net.minecraft.resources.ResourceLocation, com.google.gson.JsonElement> map = new java.util.HashMap<>();
+        for (String[] r : all) map.put(net.minecraft.resources.ResourceLocation.parse(r[0]), com.google.gson.JsonParser.parseString(r[1].replace('\'', '"')));
+        io.github.connerkward.ropeunify.RecipeRewrite.apply(map);
+        for (String[] r : all) {
+            var got = map.get(net.minecraft.resources.ResourceLocation.parse(r[0]));
+            String want = r[2] == null ? r[1] : r[2];
+            h.assertTrue(want.isEmpty() ? got == null : com.google.gson.JsonParser.parseString(want.replace('\'', '"')).equals(got), r[0] + " became " + got);
+        }
         h.succeed();
     }
 }

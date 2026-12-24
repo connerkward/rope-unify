@@ -15,9 +15,12 @@ java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
 def ropeway = file('libs/ropeway-1.0.2.jar')
 def zipline = file('libs/zipline-1.5.3+1.21.1-neoforge.jar')
+def musket = file('libs/musketmod-1.21.1-neoforge-1.5.4.jar')   // tests only, and only when it is there
 def chains  = file('libs/connectiblechains-2.6.1+1.21.1-neoforge.jar')
 
 sourceSets { gametest { compileClasspath += sourceSets.main.compileClasspath + sourceSets.main.output; runtimeClasspath += sourceSets.main.runtimeClasspath + sourceSets.main.output } }
+
+if (!project.hasProperty('aero')) sourceSets.gametest.java.exclude '**/ShipTests*', '**/StrandTests*', '**/RopeLook*'   // needs Sable to load
 
 neoForge {
     version = project.neo_version
@@ -26,16 +29,76 @@ neoForge {
         // ./gw runGameTestServer : server-side GameTests of the unified ride + cart logic (needs the three jars in libs/)
         gameTestServer {
             type = 'gameTestServer'
-            systemProperty 'neoforge.enabledGameTestNamespaces', 'tradewind_ropeway_carts'
-            gameDirectory = project.file('run')
+            systemProperty 'neoforge.enabledGameTestNamespaces', project.hasProperty('aero') ? 'ropeunify_ships,ropeunify_aero' : 'tradewind_ropeway_carts'
+            gameDirectory = project.file(project.hasProperty('aero') ? 'run-aero' : 'run')
+        }
+        // ./gw -Paero runClientAudit : every client mixin applied to the real mods, then out (needs a display, xvfb-run will do)
+        clientAudit {
+            client()
+            systemProperty 'ropeunify.audit', 'true'
+            gameDirectory = project.file('build/audit-run')
+        }
+        // tools/look.sh : a real client on a real server, a player on ropes
+        lookServer { server(); systemProperty 'ropes.look', 'true'; gameDirectory = project.file('build/look-server'); programArgument '--nogui' }
+        lookClient {
+            client(); systemProperty 'ropes.look', 'true'; gameDirectory = project.file('build/look-client')
+            programArguments.addAll '--quickPlayMultiplayer', 'localhost:25596', '--width', '1280', '--height', '720'
+        }
+        // xvfb-run ./gw runHookClient : a real client swings from a line and presses jump, see HookClient
+        hookClient {
+            client()
+            systemProperty 'ropeunify.hookclient', 'true'
+            programArguments.addAll '--width', '1920', '--height', '1080'
+            gameDirectory = project.file('build/hook-run')
+        }
+        // ./gw runLandServer [-Pland_seed=1] [-Pland_count] : old ore lines on real land, see LandCheck
+        landServer {
+            server()
+            programArgument '--nogui'
+            systemProperty 'oreline.landcheck', 'true'
+            if (findProperty('land_count') != null) systemProperty 'oreline.count', 'true'   // how often a place is found
+            if (findProperty('land_at') != null) systemProperty 'oreline.at', findProperty('land_at')   // towns already known, to save the search
+            gameDirectory = project.file("build/land-run-${findProperty('land_seed') ?: '1'}")
         }
     }
 }
 
-repositories { mavenCentral() }
+repositories {
+    mavenCentral()
+    exclusiveContent {
+        forRepository { maven { url = 'https://api.modrinth.com/maven' } }
+        filter { includeGroup 'maven.modrinth' }
+    }
+}
+
+// Create Aeronautics (its rope is in Simulated, a jar inside its jar) and Sable: compile-only, the builds pinned in docs/playtest-1211/core-pins.json
+configurations { ships { transitive = false } }
+def unpacked = tasks.register('unpackShips', Copy) {
+    from { configurations.ships.collect { zipTree(it) } }
+    include 'META-INF/jarjar/*simulated*.jar', 'META-INF/jarjar/sable-companion-common-*.jar'
+    into layout.buildDirectory.dir('ships')
+}
 
 dependencies {
+    ships 'maven.modrinth:sable:fg9dTRz9'                 // 2.0.6
+    ships 'maven.modrinth:create-aeronautics:demX2roU'     // 1.3.3
+    def inside = files(unpacked.map { fileTree(it.destinationDir) { include '**/*.jar' } })
+    compileOnly 'maven.modrinth:sable:fg9dTRz9'
+    compileOnly('maven.modrinth:create:UjX6dr61') { transitive = false }   // 6.0.10, only for the classes the two above extend
+    compileOnly 'maven.modrinth:aeronautics-winds-and-weather:Nj0cQOVx'   // Create Atmospherics 2.1.0
+    compileOnly inside
+    // -Paero: the GameTests with the real ships and ropes (test/ShipTests)
+    if (project.hasProperty('aero')) {
+        runtimeOnly 'maven.modrinth:sable:fg9dTRz9'
+        runtimeOnly 'maven.modrinth:create:UjX6dr61'              // 6.0.10
+        runtimeOnly 'maven.modrinth:create-aeronautics:demX2roU'
+        runtimeOnly 'maven.modrinth:aeronautics-winds-and-weather:Nj0cQOVx'
+        if (musket.exists() && !gradle.startParameter.taskNames.any { it.contains('Client') }) runtimeOnly files(musket)   // a real gun for StrandTests; on a client it wants Cloth Config
+    }
+    runtimeOnly 'maven.modrinth:yacl:7TVdVtxF'                 // Skybound needs it, Chains asks for it on a client
     compileOnly files(ropeway, zipline, chains)
+    compileOnly 'maven.modrinth:tHHGzOFQ:ejlIzfJ8'   // Skybound 1.1, the build pinned in core-pins.json
+    runtimeOnly 'maven.modrinth:tHHGzOFQ:ejlIzfJ8'
     // the dev runs load the real mods so the GameTests exercise the real lines
     runtimeOnly files(ropeway, zipline, chains)
     // Mixin annotations (MixinExtras ships with NeoForge)
@@ -44,8 +107,18 @@ dependencies {
 tasks.named('compileJava') {
     doFirst {
         [ropeway, zipline, chains].each {
-            if (!it.exists()) throw new GradleException("Missing ${it}. See README.md (the three host mods are supplied by hand).")
+            if (!it.exists()) throw new GradleException("Missing ${it}. See README.md (the host mods are supplied by hand).")
         }
+    }
+}
+
+tasks.matching { it.name == 'runLandServer' }.configureEach {
+    doFirst {
+        def seed = findProperty('land_seed') ?: '1', dir = project.file("build/land-run-${seed}")
+        dir.deleteDir(); dir.mkdirs()
+        if (findProperty('real_mods')) project.copy { from findProperty('real_mods'); include '*.jar'; into new File(dir, 'mods') }   // Cliff Villages and Tradewind Lib: mining towns' lines
+        new File(dir, 'eula.txt').text = 'eula=true\n'
+        new File(dir, 'server.properties').text = "level-seed=${seed}\nonline-mode=false\nserver-port=0\nspawn-protection=0\nview-distance=4\nsimulation-distance=4\nmax-tick-time=-1\n"
     }
 }
 

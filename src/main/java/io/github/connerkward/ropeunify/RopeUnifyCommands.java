@@ -12,8 +12,8 @@ import net.neoforged.neoforge.event.RegisterCommandsEvent;
 
 /**
  * Setup commands (permission 2, so tour functions can use them):
- *   /ropeunify line cable|rope &lt;anchorA&gt; &lt;anchorB&gt;   string a Ropeway line between two placed anchors
- *   /ropeunify line chain &lt;postA&gt; &lt;postB&gt;           link two blocks with a Reconnectible Chains chain (knots made as needed)
+ *   /tradewind_ropeway_carts line cable|rope &lt;anchorA&gt; &lt;anchorB&gt;   string a Ropeway line between two placed anchors
+ *   /tradewind_ropeway_carts line chain &lt;postA&gt; &lt;postB&gt;           link two blocks with a Reconnectible Chains chain (knots made as needed)
  */
 public final class RopeUnifyCommands {
     private RopeUnifyCommands() {}

@@ -13,5 +13,7 @@ public final class ClientSetup {
         e.registerEntityRenderer(RopeUnify.CART_ENTITY.get(), LineCartRenderer::new);
         e.registerEntityRenderer(RopeUnify.CHEST_ENTITY.get(), LineCartRenderer::new);
         e.registerEntityRenderer(RopeUnify.PULLEY_ENTITY.get(), LineCartRenderer::new);
+        e.registerEntityRenderer(RopeUnify.HANG_ENTITY.get(), HangRope::new);
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.register(HangRope.class);
     }
 }

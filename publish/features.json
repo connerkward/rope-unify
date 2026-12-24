@@ -1,0 +1,78 @@
+{
+  "mod": "rope-unify",
+  "features": [
+    {
+      "id": "ride-any-line",
+      "name": "Right-click any Ropeway or chain line with pickaxe, hoe or wrench to ride it",
+      "stage": "built",
+      "evidence": "",
+      "by": "agent",
+      "date": "2026-12-17",
+      "source": ""
+    },
+    {
+      "id": "ride-controls",
+      "name": "S brakes, sneak lets go, jump launches",
+      "stage": "built",
+      "evidence": "",
+      "by": "agent",
+      "date": "2026-12-17",
+      "source": ""
+    },
+    {
+      "id": "gravity-downhill",
+      "name": "Riders roll downhill by gravity and cannot climb",
+      "stage": "built",
+      "evidence": "",
+      "by": "agent",
+      "date": "2026-12-17",
+      "source": ""
+    },
+    {
+      "id": "zipline-cart",
+      "name": "A zipline cart hangs on any line, rolls and rests at line ends",
+      "stage": "built",
+      "evidence": "",
+      "by": "agent",
+      "date": "2026-12-17",
+      "source": ""
+    },
+    {
+      "id": "sit-in-cart",
+      "name": "Sit in a cart and brake",
+      "stage": "built",
+      "evidence": "",
+      "by": "agent",
+      "date": "2026-12-17",
+      "source": ""
+    },
+    {
+      "id": "chest-cart",
+      "name": "27-slot chest cart keeps contents through save/load and drops them when broken",
+      "stage": "built",
+      "evidence": "",
+      "by": "agent",
+      "date": "2026-12-17",
+      "source": ""
+    },
+    {
+      "id": "any-rope-recipes",
+      "name": "Ropeway recipes accept any rope from c:ropes",
+      "stage": "built",
+      "evidence": "",
+      "by": "agent",
+      "date": "2026-12-17",
+      "source": ""
+    },
+    {
+      "id": "pulley-still-works",
+      "name": "Ropeway's pulley still rides the same way",
+      "stage": "built",
+      "evidence": "",
+      "by": "agent",
+      "date": "2026-12-17",
+      "source": ""
+    }
+  ],
+  "override": null
+}

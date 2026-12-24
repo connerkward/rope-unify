@@ -13,13 +13,16 @@
     "transportation",
     "game-mechanics"
   ],
-  "curseforge_categories": [],
+  "curseforge_categories": [
+    "Player Transport"
+  ],
   "dependencies": [
     {
       "name": "Ropeway",
       "type": "required",
-      "note": "Not on Modrinth under a known slug; install separately.",
-      "modrinth": null
+      "note": "CurseForge only.",
+      "modrinth": null,
+      "curseforge": "ropeway"
     },
     {
       "name": "Ziplines: Rezipped!",
@@ -74,6 +77,9 @@
   },
   "curseforge": {
     "project_id": 1878876,
-    "url": "https://www.curseforge.com/minecraft/mc-mods/ropeway-carts-and-improved-ziplines"
+    "url": "https://www.curseforge.com/minecraft/mc-mods/ropeway-carts-and-improved-ziplines",
+    "files": {
+      "1.0.0": 10562806
+    }
   }
 }
